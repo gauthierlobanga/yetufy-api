@@ -1,0 +1,226 @@
+<div class="space-y-8 animate-fade-in-up">
+  <div class="flex justify-center">
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-emerald-700 backdrop-blur-xl dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300"
+    >
+      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      Création sécurisée de compte
+    </div>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="space-y-6">
+    @if (errorMessage) {
+      <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <!-- Nom complet -->
+    <div class="space-y-2">
+      <label class="text-sm font-semibold text-slate-700 dark:text-slate-200">Nom complet</label>
+      <div class="group relative">
+        <svg
+          class="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-slate-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+          />
+        </svg>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="form.name"
+          required
+          autocomplete="name"
+          placeholder="Jean Dupont"
+          class="h-12 w-full rounded-2xl border border-slate-200 bg-white/70 pl-11 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950/50"
+        />
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="space-y-2">
+      <label class="text-sm font-semibold text-slate-700 dark:text-slate-200">Adresse e-mail</label>
+      <div class="group relative">
+        <svg
+          class="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-slate-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
+          />
+        </svg>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="form.email"
+          required
+          autocomplete="email"
+          placeholder="email@exemple.com"
+          class="h-12 w-full rounded-2xl border border-slate-200 bg-white/70 pl-11 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950/50"
+        />
+      </div>
+    </div>
+
+    <!-- Mot de passe -->
+    <div class="space-y-2">
+      <label class="text-sm font-semibold text-slate-700 dark:text-slate-200">Mot de passe</label>
+      <div class="group relative">
+        <svg
+          class="pointer-events-none absolute top-1/2 left-4 z-10 h-4.5 w-4.5 -translate-y-1/2 text-slate-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+          />
+        </svg>
+        <input
+          [type]="showPass ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="form.password"
+          required
+          autocomplete="new-password"
+          placeholder="Créer un mot de passe"
+          class="h-12 w-full rounded-2xl border border-slate-200 bg-white/70 pl-11 pr-12 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950/50"
+        />
+        <button
+          type="button"
+          (click)="showPass = !showPass"
+          class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400"
+        >
+          <!-- icône œil similaire -->
+        </button>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="space-y-2">
+      <label class="text-sm font-semibold text-slate-700 dark:text-slate-200"
+        >Confirmer le mot de passe</label
+      >
+      <div class="group relative">
+        <svg
+          class="pointer-events-none absolute top-1/2 left-4 z-10 h-4.5 w-4.5 -translate-y-1/2 text-slate-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <input
+          [type]="showPass ? 'text' : 'password'"
+          name="password_confirmation"
+          [(ngModel)]="form.password_confirmation"
+          required
+          autocomplete="new-password"
+          placeholder="Confirmer votre mot de passe"
+          class="h-12 w-full rounded-2xl border border-slate-200 bg-white/70 pl-11 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-950/50"
+        />
+      </div>
+    </div>
+
+    <!-- Notice sécurité -->
+    <div
+      class="flex items-center gap-3 rounded-2xl border border-emerald-500/10 bg-emerald-500/4 px-4 py-3 dark:border-emerald-400/10 dark:bg-emerald-400/4"
+    >
+      <svg
+        class="h-4.5 w-4.5 text-emerald-600 dark:text-emerald-400"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+        />
+      </svg>
+      <p class="text-xs font-medium text-slate-600 dark:text-slate-300">
+        Vos données sont protégées par un chiffrement sécurisé.
+      </p>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="loading"
+      class="group relative h-12 w-full overflow-hidden rounded-2xl bg-linear-to-r from-emerald-600 to-emerald-700 text-white font-semibold shadow-lg shadow-emerald-500/30 transition-all hover:scale-[1.01]"
+    >
+      <span
+        class="absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0 opacity-0 group-hover:opacity-100"
+      ></span>
+      <span class="relative z-10 flex items-center justify-center gap-2"
+        >{{ loading ? 'Création...' : 'Créer mon compte' }}
+        <svg
+          class="h-4 w-4 transition-transform group-hover:translate-x-1"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 7l5 5m0 0l-5 5m5-5H6"
+          /></svg
+      ></span>
+    </button>
+
+    <!-- Séparateur + social -->
+    <div class="relative">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
+      </div>
+      <div class="relative flex justify-center">
+        <span
+          class="rounded-full border border-slate-200 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+          >Ou s'inscrire avec</span
+        >
+      </div>
+    </div>
+    <div class="flex justify-center gap-4">
+      <button
+        class="h-10 w-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24">...</svg>
+      </button>
+      <button
+        class="h-10 w-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24">...</svg>
+      </button>
+    </div>
+
+    <p class="text-center text-sm text-slate-500 dark:text-slate-400">
+      Vous avez déjà un compte ?
+      <a
+        routerLink="/auth/login"
+        class="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+        >Se connecter</a
+      >
+    </p>
+  </form>
+</div>

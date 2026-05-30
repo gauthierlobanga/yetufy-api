@@ -1,0 +1,70 @@
+<div>
+  @if (user()) {
+    <ng-container>
+      <hlm-menubar>
+        <button
+          hlmBtn
+          variant="ghost"
+          class="group relative h-10 rounded-full px-1.5 pr-2 border border-slate-200/70 bg-white/80 shadow-sm backdrop-blur-sm transition-all hover:border-emerald-200 hover:bg-white dark:border-slate-700/70 dark:bg-slate-900/80"
+          hlmMenuTrigger
+        >
+          <hlm-avatar class="h-8 w-8 ring-2 ring-white dark:ring-slate-800">
+            @if (avatarUrl) {
+              <img [src]="avatarUrl" alt="user.name" hlmAvatarImage />
+            }
+            <!--<ng-template #initials>
+                 <hlm-avatar-fallback class="bg-linear-to-br from-emerald-500 to-emerald-600 text-xs font-semibold text-white">
+                  {{ userInitials }}
+                </hlm-avatar-fallback>
+              </ng-template>
+               -->
+          </hlm-avatar>
+          <svg
+            class="ml-2 h-4 w-4 text-slate-400 transition-all group-hover:rotate-180 group-hover:text-emerald-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </button>
+        <hlm-navigation-menu-content
+          align="end"
+          sideOffset="12"
+          class="w-80 overflow-hidden rounded-3xl border border-slate-200/70 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/95"
+        >
+          <!-- <app-user-menu-content [user]="user()">
+
+            </app-user-menu-content> -->
+        </hlm-navigation-menu-content>
+      </hlm-menubar>
+    </ng-container>
+
+  }@else{
+    <ng-template #loginBtn>
+      <button
+        hlmBtn
+        variant="ghost"
+        size="sm"
+        class="group h-10 rounded-full border border-slate-200 bg-white/80 px-4 text-sm font-medium shadow-sm backdrop-blur hover:border-emerald-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800/80"
+        [routerLink]="loginLink()"
+      >
+        <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M13.5 12H3"
+          />
+        </svg>
+        Connexion
+      </button>
+    </ng-template>
+  }
+
+</div>

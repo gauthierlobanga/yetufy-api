@@ -1,0 +1,65 @@
+<app-sidebar>
+  <div class="flex-1 flex flex-col min-w-0 h-screen">
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-gray-200 dark:border-slate-700/60 shadow-sm h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 transition-colors duration-300"
+    >
+      <div class="flex items-center gap-4">
+        <!-- Bouton mobile (toggle sidebar Spartan) -->
+        <button
+          (click)="toggleSidebar()"
+          class="md:hidden p-2 rounded-lg text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+        >
+          <ng-icon hlm name="lucideMenu" size="24" />
+        </button>
+
+        <!-- Titre de la page -->
+        <h1 class="text-lg font-semibold text-gray-900 dark:text-white hidden sm:block">
+          Dashboard Overview
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Bouton Dark mode -->
+        <button
+          (click)="toggleDarkMode()"
+          class="p-2 rounded-full text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+          [attr.aria-label]="isDark ? 'Activer le mode clair' : 'Activer le mode sombre'"
+        >
+          @if (isDark) {
+            <ng-icon hlm name="lucideSun" size="20" />
+          } @else {
+            <ng-icon hlm name="lucideMoon" size="20" />
+          }
+        </button>
+
+        <!-- Profil utilisateur -->
+        <div class="flex items-center gap-3 pl-4 border-l border-gray-200 dark:border-slate-700">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ userName }}</p>
+            <p class="text-xs text-gray-500 dark:text-slate-400">{{ storeName }}</p>
+          </div>
+          <div
+            class="h-8 w-8 rounded-full bg-linear-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-semibold text-sm shadow-md shadow-emerald-500/30"
+          >
+            {{ userName.slice(0, 2).toUpperCase() }}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenu de la page -->
+    <main class="flex-1 p-6 sm:p-8 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+    <div hlmSidebarFooter class="p-4 border-t border-gray-200 dark:border-slate-700">
+      <a
+        routerLink="/"
+        class="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+      >
+        <ng-icon hlm name="lucideExternalLink" size="18" />
+        Voir la boutique
+      </a>
+    </div>
+  </div>
+</app-sidebar>

@@ -1,0 +1,697 @@
+<!-- home.component.html -->
+<!-- This file contains the HTML template for the HomeComponent. It defines the structure and content of the homepage, including sections for hero, features, selling channels, and reasons to choose Yetufy. The design is responsive and includes various UI elements such as badges, buttons, cards, and background effects to create an engaging user experience. -->
+<div
+  class="relative overflow-hidden bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white"
+>
+  <!-- ================= BACKGROUND EFFECTS ================= -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      class="absolute left-1/2 top-0 h-150 w-150 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"
+    ></div>
+
+    <div
+      class="absolute -left-32 top-1/3 h-100 w-100 rounded-full bg-teal-500/10 blur-3xl"
+    ></div>
+
+    <div
+      class="absolute -right-32 bottom-0 h-112.5 w-112.5 rounded-full bg-cyan-500/10 blur-3xl"
+    ></div>
+
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb0d_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb0d_1px,transparent_1px)] bg-size-[50px_50px]"
+    ></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section
+    class="relative overflow-hidden py-20 sm:py-24 lg:py-32"
+  >
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-16 lg:grid-cols-2">
+        <!-- LEFT -->
+        <div class="relative z-10">
+          <!-- Badge -->
+          <div
+            class="mb-8 inline-flex items-center gap-3 rounded-full border border-emerald-200 bg-white/80 px-5 py-2 backdrop-blur-xl dark:border-emerald-800 dark:bg-slate-900/70"
+          >
+            <span class="relative flex h-3 w-3">
+              <span
+                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
+              ></span>
+
+              <span
+                class="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"
+              ></span>
+            </span>
+
+            <span
+              class="text-sm font-semibold text-emerald-700 dark:text-emerald-300"
+            >
+              Public Beta Available
+            </span>
+          </div>
+
+          <!-- TITLE -->
+          <h1
+            class="max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-slate-900 sm:text-5xl md:text-6xl lg:text-7xl dark:text-white"
+          >
+            Build your next
+            <span
+              class="bg-linear-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent"
+            >
+              marketplace empire
+            </span>
+          </h1>
+
+          <!-- DESCRIPTION -->
+          <p
+            class="mt-8 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300 sm:text-xl"
+          >
+            Yetufy helps entrepreneurs and enterprises launch powerful
+            multi-vendor marketplaces with integrated payments, analytics,
+            AI tools and scalable infrastructure.
+          </p>
+
+          <!-- BUTTONS -->
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <button
+              routerLink="/auth/register"
+              class="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-linear-to-r from-emerald-500 to-teal-600 px-8 py-4 text-lg font-semibold text-white shadow-2xl shadow-emerald-500/30 transition-all duration-300 hover:scale-105 hover:shadow-emerald-500/50 active:scale-95"
+            >
+              <span class="relative z-10 flex items-center gap-2">
+                Start Free Trial
+
+                <svg
+                  class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                  />
+                </svg>
+              </span>
+
+              <div
+                class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              >
+                <div
+                  class="absolute inset-0 bg-white/10 blur-2xl"
+                ></div>
+              </div>
+            </button>
+
+            <button
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-8 py-4 text-lg font-semibold text-slate-700 backdrop-blur-xl transition-all duration-300 hover:border-emerald-300 hover:bg-emerald-50 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-emerald-700 dark:hover:bg-slate-800"
+            >
+              <svg
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+
+              Watch Demo
+            </button>
+          </div>
+
+          <!-- STATS -->
+          <div
+            class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4"
+          >
+            <div>
+              <p
+                class="text-3xl font-black text-slate-900 dark:text-white"
+              >
+                10K+
+              </p>
+
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Active Stores
+              </p>
+            </div>
+
+            <div>
+              <p
+                class="text-3xl font-black text-slate-900 dark:text-white"
+              >
+                175
+              </p>
+
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Countries
+              </p>
+            </div>
+
+            <div>
+              <p
+                class="text-3xl font-black text-slate-900 dark:text-white"
+              >
+                99.99%
+              </p>
+
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Uptime
+              </p>
+            </div>
+
+            <div>
+              <p
+                class="text-3xl font-black text-slate-900 dark:text-white"
+              >
+                AI
+              </p>
+
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Powered
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="relative">
+          <!-- Glow -->
+          <div
+            class="absolute inset-0 rounded-[40px] bg-linear-to-r from-emerald-500/20 to-cyan-500/20 blur-3xl"
+          ></div>
+
+          <!-- Dashboard -->
+          <div
+            class="relative overflow-hidden rounded-[32px] border border-white/20 bg-white/70 p-3 shadow-2xl shadow-emerald-500/10 backdrop-blur-2xl dark:border-slate-700/40 dark:bg-slate-900/70"
+          >
+            <!-- TOP BAR -->
+            <div
+              class="flex items-center gap-2 border-b border-slate-200/70 px-4 py-4 dark:border-slate-700"
+            >
+              <div class="h-3 w-3 rounded-full bg-red-400"></div>
+              <div class="h-3 w-3 rounded-full bg-yellow-400"></div>
+              <div class="h-3 w-3 rounded-full bg-green-400"></div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="grid gap-4 p-5">
+              <!-- HEADER -->
+              <div
+                class="rounded-3xl bg-linear-to-r from-emerald-500 to-teal-600 p-6 text-white shadow-xl"
+              >
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-sm opacity-80">
+                      Total Revenue
+                    </p>
+
+                    <h3 class="mt-2 text-4xl font-black">
+                      $84,290
+                    </h3>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-white/10 px-4 py-2 text-sm backdrop-blur-xl"
+                  >
+                    +18%
+                  </div>
+                </div>
+              </div>
+
+              <!-- GRID -->
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div
+                  class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800"
+                >
+                  <p class="text-sm text-slate-500">
+                    Orders
+                  </p>
+
+                  <h4
+                    class="mt-3 text-3xl font-black text-slate-900 dark:text-white"
+                  >
+                    1,248
+                  </h4>
+
+                  <div
+                    class="mt-4 h-2 rounded-full bg-slate-100 dark:bg-slate-700"
+                  >
+                    <div
+                      class="h-2 w-3/4 rounded-full bg-emerald-500"
+                    ></div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800"
+                >
+                  <p class="text-sm text-slate-500">
+                    Vendors
+                  </p>
+
+                  <h4
+                    class="mt-3 text-3xl font-black text-slate-900 dark:text-white"
+                  >
+                    540
+                  </h4>
+
+                  <div
+                    class="mt-4 h-2 rounded-full bg-slate-100 dark:bg-slate-700"
+                  >
+                    <div
+                      class="h-2 w-2/3 rounded-full bg-cyan-500"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TABLE -->
+              <div
+                class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800"
+              >
+                <div
+                  class="mb-5 flex items-center justify-between"
+                >
+                  <h4 class="font-bold">
+                    Recent Orders
+                  </h4>
+
+                  <span
+                    class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
+                  >
+                    Live
+                  </span>
+                </div>
+
+                <div class="space-y-4">
+                  @for (item of [1,2,3]; track item) {
+                    <div
+                      class="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-900"
+                    >
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="h-10 w-10 rounded-xl bg-linear-to-br from-emerald-400 to-teal-500"
+                        ></div>
+
+                        <div>
+                          <p
+                            class="font-medium text-slate-900 dark:text-white"
+                          >
+                            Order #{{ item }}284
+                          </p>
+
+                          <p
+                            class="text-sm text-slate-500 dark:text-slate-400"
+                          >
+                            Marketplace Purchase
+                          </p>
+                        </div>
+                      </div>
+
+                      <p
+                        class="font-semibold text-emerald-600"
+                      >
+                        $249
+                      </p>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOATING CARD -->
+          <div
+            class="absolute -bottom-8 -left-8 hidden rounded-3xl border border-white/20 bg-white/80 p-5 shadow-2xl backdrop-blur-2xl lg:block dark:border-slate-700/40 dark:bg-slate-900/80"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400"
+              >
+                ✓
+              </div>
+
+              <div>
+                <p
+                  class="text-sm text-slate-500 dark:text-slate-400"
+                >
+                  Transactions
+                </p>
+
+                <p
+                  class="text-2xl font-black text-slate-900 dark:text-white"
+                >
+                  Secure
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+    <!-- ================= FEATURES SECTION ================= -->
+<section
+  class="relative overflow-hidden py-20 sm:py-24 lg:py-32"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- HEADER -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span
+        class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300"
+      >
+        Powerful Features
+      </span>
+
+      <h2
+        class="mt-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl"
+      >
+        Everything you need to scale
+        <span
+          class="bg-linear-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent"
+        >
+          your marketplace
+        </span>
+      </h2>
+
+      <p
+        class="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300"
+      >
+        Yetufy centralizes storefront management, vendors, AI tools,
+        payments, analytics and customer experiences into one modern
+        platform.
+      </p>
+    </div>
+
+    <!-- GRID -->
+    <div
+      class="mt-20 grid gap-8 md:grid-cols-2 xl:grid-cols-3"
+    >
+      @for (feature of features; track feature.title) {
+        <div
+          class="group relative overflow-hidden rounded-[32px] border border-white/20 bg-white/70 p-8 shadow-xl shadow-slate-200/40 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl hover:shadow-emerald-500/10 dark:border-slate-700/40 dark:bg-slate-900/60 dark:shadow-slate-900/40"
+        >
+          <!-- Glow -->
+          <div
+            class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          >
+            <div
+              class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl"
+            ></div>
+          </div>
+
+          <!-- Icon -->
+          <div
+            class="relative flex h-16 w-16 items-center justify-center rounded-3xl bg-linear-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"
+          >
+            <svg
+              class="h-8 w-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                [attr.d]="feature.icon"
+              />
+            </svg>
+          </div>
+
+          <!-- Content -->
+          <div class="relative mt-8">
+            <h3
+              class="text-2xl font-bold text-slate-900 dark:text-white"
+            >
+              {{ feature.title }}
+            </h3>
+
+            <p
+              class="mt-4 leading-relaxed text-slate-600 dark:text-slate-300"
+            >
+              {{ feature.description }}
+            </p>
+          </div>
+
+          <!-- Bottom -->
+          <div
+            class="relative mt-8 flex items-center justify-between"
+          >
+            <span
+              class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
+            >
+              Included
+            </span>
+
+            <button
+              class="text-sm font-semibold text-emerald-600 transition-all hover:translate-x-1 dark:text-emerald-400"
+            >
+              Learn more →
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ================= SELL EVERYWHERE SECTION ================= -->
+<section
+  class="relative overflow-hidden bg-linear-to-b from-slate-50 to-white py-24 dark:from-slate-900 dark:to-slate-950"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-20 lg:grid-cols-2">
+      <!-- LEFT -->
+      <div>
+        <span
+          class="inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-700 dark:border-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300"
+        >
+          Sell Everywhere
+        </span>
+
+        <h2
+          class="mt-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl"
+        >
+          Reach customers on every
+          <span
+            class="bg-linear-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent"
+          >
+            digital channel
+          </span>
+        </h2>
+
+        <p
+          class="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300"
+        >
+          Launch online stores, social commerce, mobile experiences and
+          international marketplaces from a single dashboard.
+        </p>
+
+        <!-- LIST -->
+        <div class="mt-10 space-y-5">
+          @for (item of vendezPartoutItems; track item) {
+            <div
+              class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/70 p-5 backdrop-blur-xl transition-all duration-300 hover:border-emerald-300 hover:bg-emerald-50 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-emerald-700 dark:hover:bg-slate-800"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 transition-transform duration-300 group-hover:scale-110 dark:bg-emerald-900/40 dark:text-emerald-400"
+              >
+                <svg
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+
+              <p
+                class="font-medium text-slate-700 dark:text-slate-200"
+              >
+                {{ item }}
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="relative">
+        <!-- Glow -->
+        <div
+          class="absolute inset-0 rounded-[40px] bg-linear-to-r from-cyan-500/20 to-emerald-500/20 blur-3xl"
+        ></div>
+
+        <!-- Main Image -->
+        <div
+          class="relative overflow-hidden rounded-[32px] border border-white/20 bg-white/60 p-4 shadow-2xl backdrop-blur-2xl dark:border-slate-700/40 dark:bg-slate-900/60"
+        >
+          <img
+            src="/storage/images/shopping-basket.jpg"
+            width="1200"
+            height="800"
+            alt="Marketplace"
+            class="rounded-[24px] object-cover shadow-xl"
+          />
+
+          <!-- Floating Card -->
+          <div
+            class="absolute bottom-6 left-6 rounded-3xl border border-white/20 bg-white/80 p-5 shadow-2xl backdrop-blur-2xl dark:border-slate-700 dark:bg-slate-900/80"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="h-14 w-14 rounded-2xl bg-linear-to-br from-emerald-500 to-teal-600"
+              ></div>
+
+              <div>
+                <p
+                  class="text-sm text-slate-500 dark:text-slate-400"
+                >
+                  Orders this week
+                </p>
+
+                <h4
+                  class="text-2xl font-black text-slate-900 dark:text-white"
+                >
+                  +3,482
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Badge -->
+        <div
+          class="absolute -right-6 top-10 hidden rounded-3xl border border-white/20 bg-white/80 px-6 py-5 shadow-2xl backdrop-blur-2xl lg:block dark:border-slate-700 dark:bg-slate-900/80"
+        >
+          <p
+            class="text-sm text-slate-500 dark:text-slate-400"
+          >
+            Global Reach
+          </p>
+
+          <h4
+            class="mt-1 text-3xl font-black text-slate-900 dark:text-white"
+          >
+            175+
+          </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY YETUFY SECTION ================= -->
+<section
+  class="relative overflow-hidden py-24 lg:py-32"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- HEADER -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span
+        class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300"
+      >
+        Why Yetufy
+      </span>
+
+      <h2
+        class="mt-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl"
+      >
+        Designed for startups,
+        enterprises and creators
+      </h2>
+
+      <p
+        class="mt-6 text-lg text-slate-600 dark:text-slate-300"
+      >
+        Whether you’re launching your first online store or scaling a
+        global marketplace, Yetufy adapts to your business.
+      </p>
+    </div>
+
+    <!-- GRID -->
+    <div
+      class="mt-20 grid gap-8 md:grid-cols-2 xl:grid-cols-3"
+    >
+      @for (card of pourTousCards; track card.title) {
+        <div
+          class="group relative overflow-hidden rounded-[32px] border border-white/20 bg-white/70 p-8 shadow-xl shadow-slate-200/40 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/10 dark:border-slate-700/40 dark:bg-slate-900/60"
+        >
+          <!-- Glow -->
+          <div
+            class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          >
+            <div
+              class="absolute bottom-0 right-0 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl"
+            ></div>
+          </div>
+
+          <!-- ICON -->
+          <div
+            class="relative flex h-16 w-16 items-center justify-center rounded-3xl bg-linear-to-br from-emerald-500 to-teal-600 text-white shadow-xl shadow-emerald-500/20"
+          >
+            <svg
+              class="h-8 w-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                [attr.d]="card.icon"
+              />
+            </svg>
+          </div>
+
+          <!-- TEXT -->
+          <div class="relative mt-8">
+            <h3
+              class="text-2xl font-black text-slate-900 dark:text-white"
+            >
+              {{ card.title }}
+            </h3>
+
+            <p
+              class="mt-4 leading-relaxed text-slate-600 dark:text-slate-300"
+            >
+              {{ card.desc.replaceAll('**', '') }}
+            </p>
+          </div>
+
+          <!-- Footer -->
+          <div class="relative mt-8">
+            <span
+              class="rounded-full bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            >
+              Enterprise Ready
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+</div>

@@ -1,0 +1,10 @@
+<nav class="flex flex-col p-4">
+  <a
+    *ngFor="let item of items()"
+    [routerLink]="item.href || '#'"
+    class="flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+  >
+    <!-- icône éventuelle -->
+    {{ item.title }}
+  </a>
+</nav>

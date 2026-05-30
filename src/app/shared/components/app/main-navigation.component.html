@@ -1,0 +1,55 @@
+<nav class="flex h-full items-center gap-10">
+  <div
+    *ngFor="let item of items(); let i = index"
+    class="relative flex h-full items-center"
+    (mouseenter)="openMenu(i)"
+    (mouseleave)="closeMenu()"
+  >
+    <!-- Lien simple ou dropdown -->
+    <ng-container *ngIf="!item.content; else dropdown">
+      <a
+        [routerLink]="item.href || '#'"
+        class="text-[1.0rem] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
+      >
+        {{ item.title }}
+      </a>
+    </ng-container>
+
+    <ng-template #dropdown>
+      <button
+        hlmBtn
+        variant="ghost"
+        class="inline-flex items-center gap-1.5 text-[1.0rem] font-medium transition-colors duration-200"
+        [class.text-foreground]="openIndex === i"
+        [class.text-muted-foreground]="openIndex !== i"
+      >
+        {{ item.title }}
+        <svg
+          class="h-4 w-4 transition-transform duration-200"
+          [class.rotate-180]="openIndex === i"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </button>
+      <div
+        *ngIf="openIndex === i"
+        class="fixed top-16 left-0 w-full border-b border-border/40 bg-background shadow-xs backdrop-blur-md"
+        (mouseenter)="clearCloseTimer()"
+        (mouseleave)="closeMenu()"
+      >
+        <div class="mx-auto max-w-7xl">
+          <ng-container [ngTemplateOutlet]="item.content"></ng-container>
+        </div>
+      </div>
+      <div *ngIf="openIndex === i" class="absolute top-full h-5 w-full"></div>
+    </ng-template>
+  </div>
+</nav>

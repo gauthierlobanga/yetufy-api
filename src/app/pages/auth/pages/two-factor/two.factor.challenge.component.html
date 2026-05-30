@@ -1,0 +1,28 @@
+<div class="space-y-8 animate-fade-in-up">
+  <div class="text-center">
+    <h1 class="text-2xl font-semibold text-slate-900 dark:text-white">Code d'authentification</h1>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      Entrez le code fourni par votre application d'authentification.
+    </p>
+  </div>
+  <form (ngSubmit)="onSubmit()" class="space-y-6 flex flex-col items-center">
+    <div class="flex gap-3">
+      <!--
+          @for (let i of [1,2,3,4,5,6]; let idx = index) {
+            <input type="text" maxlength="1" (input)="onDigitInput($event, idx)" class="h-14 w-12 rounded-2xl border border-slate-200 text-center text-2xl font-bold text-slate-900 shadow-sm focus:border-emerald-500 focus:ring-2 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+
+          }
+
+        -->
+    </div>
+    <button
+      type="submit"
+      class="group relative h-12 w-full overflow-hidden rounded-2xl bg-linear-to-r from-emerald-600 to-emerald-700 text-white font-semibold shadow-lg hover:scale-[1.01]"
+    >
+      Continuer
+    </button>
+    <button type="button" class="text-sm text-emerald-600 underline" (click)="toggleRecovery()">
+      Utiliser un code de récupération
+    </button>
+  </form>
+</div>

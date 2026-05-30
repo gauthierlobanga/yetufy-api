@@ -1,0 +1,125 @@
+@if (loading) {
+  <div class="grid gap-4 md:grid-cols-4">
+    @for (item of [1, 2, 3, 4]; track item) {
+      <div class="h-28 animate-pulse rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"></div>
+    }
+  </div>
+} @else if (errorMessage) {
+  <div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+    {{ errorMessage }}
+  </div>
+} @else {
+  <div class="space-y-8">
+    <section class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Dashboard vendeur</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          {{ tenant?.raison_sociale || tenant?.name || 'Votre boutique' }}
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+          {{ tenant?.description || 'Suivez vos produits, commandes, revenus et performances depuis un seul espace.' }}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/vendor/products" class="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700">
+          Ajouter un produit
+        </a>
+        <a [href]="tenant?.url || '/'" target="_blank" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+          Voir la boutique
+        </a>
+      </div>
+    </section>
+
+    @if (trial) {
+      <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+        Période d’essai: {{ trial.remaining_days }} jour(s) restant(s), jusqu’au {{ trial.end }}.
+      </div>
+    }
+
+    <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      @for (stat of [
+        { label: 'Revenus', value: money(stats.revenue), tone: 'emerald' },
+        { label: 'Commandes', value: stats.orders_count || 0, tone: 'blue' },
+        { label: 'Produits', value: stats.products_count || 0, tone: 'amber' },
+        { label: 'Clients', value: stats.customers_count || 0, tone: 'cyan' },
+        { label: 'Commandes en attente', value: stats.pending_orders || 0, tone: 'orange' },
+        { label: 'Stock faible', value: stats.low_stock_products || 0, tone: 'red' },
+      ]; track stat.label) {
+        <article class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <p class="text-sm text-slate-500 dark:text-slate-400">{{ stat.label }}</p>
+          <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{{ stat.value }}</p>
+        </article>
+      }
+    </section>
+
+    <section class="grid gap-6 xl:grid-cols-2">
+      <div class="rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="border-b border-slate-200 p-5 dark:border-slate-800 flex justify-between items-center">
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Commandes récentes</h2>
+          <a routerLink="/vendor/orders" class="text-sm text-emerald-600 hover:underline">Voir tout</a>
+        </div>
+        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+          @for (order of recentOrders; track order.id) {
+            <div class="flex items-center justify-between gap-4 p-4">
+              <div>
+                <p class="font-medium text-slate-900 dark:text-white">#{{ order.numero }}</p>
+                <p class="text-xs text-slate-500">{{ order.client_name }} · {{ order.created_at | date:'dd/MM/yyyy' }}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-semibold text-slate-900 dark:text-white">{{ money(order.total) }}</p>
+                <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{{ order.status }}</span>
+              </div>
+            </div>
+          } @empty {
+            <div class="p-6 text-sm text-slate-500">Aucune commande récente.</div>
+          }
+        </div>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="border-b border-slate-200 p-5 dark:border-slate-800">
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Produits récents</h2>
+        </div>
+        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+          @for (product of recentProducts; track product.id) {
+            <div class="flex items-center justify-between gap-4 p-4">
+              <div class="flex min-w-0 items-center gap-3">
+                <img [src]="product.image" [alt]="product.nom" class="h-12 w-12 rounded-md object-cover">
+                <div class="min-w-0">
+                  <p class="truncate font-medium text-slate-900 dark:text-white">{{ product.nom }}</p>
+                  <p class="text-xs text-slate-500">Stock: {{ product.stock || 0 }} · {{ product.statut || 'brouillon' }}</p>
+                </div>
+              </div>
+              <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">{{ money(product.prix) }}</span>
+            </div>
+          } @empty {
+            <div class="p-6 text-sm text-slate-500">Aucun produit pour le moment.</div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">Actions rapides</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a routerLink="/vendor/products" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50 transition">
+          <span class="text-2xl mb-2">📦</span>
+          <span class="text-sm font-medium">Nouveau Produit</span>
+        </a>
+        <a routerLink="/vendor/orders" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50 transition">
+          <span class="text-2xl mb-2">📋</span>
+          <span class="text-sm font-medium">Gérer Commandes</span>
+        </a>
+        <a routerLink="/vendor/statistics" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50 transition">
+          <span class="text-2xl mb-2">📈</span>
+          <span class="text-sm font-medium">Analyses</span>
+        </a>
+        <a routerLink="/vendor/settings" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50 transition">
+          <span class="text-2xl mb-2">⚙️</span>
+          <span class="text-sm font-medium">Paramètres</span>
+        </a>
+      </div>
+    </section>
+  </div>
+}

@@ -1,0 +1,33 @@
+<div class="fixed top-4 right-4 z-9999 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+  @for (toast of toasts; track toast.id) {
+    <div
+      class="pointer-events-auto flex items-center gap-3 animate-slideIn"
+      [class]="getClasses(toast.type)"
+    >
+      <!-- Icône Lucide selon le type -->
+      <span class="shrink-0">
+        @if (toast.type === 'success') {
+          <ng-icon
+            hlm
+            name="check-circle"
+            class="h-5 w-5 text-emerald-600 dark:text-emerald-400"
+          ></ng-icon>
+        } @else if (toast.type === 'error') {
+          <ng-icon hlm name="x-circle" class="h-5 w-5 text-red-600 dark:text-red-400"></ng-icon>
+        } @else if (toast.type === 'info') {
+          <ng-icon hlm name="info" class="h-5 w-5 text-blue-600 dark:text-blue-400"></ng-icon>
+        } @else if (toast.type === 'warning') {
+          <ng-icon
+            hlm
+            name="alert-triangle"
+            class="h-5 w-5 text-amber-600 dark:text-amber-400"
+          ></ng-icon>
+        }
+      </span>
+      <span class="flex-1">{{ toast.message }}</span>
+      <button (click)="removeToast(toast.id)" class="text-lg opacity-60 hover:opacity-100">
+        &times;
+      </button>
+    </div>
+  }
+</div>

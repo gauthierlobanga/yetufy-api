@@ -1,0 +1,22 @@
+<div hlmSidebarWrapper>
+  <hlm-sidebar>
+    <div hlmSidebarContent>
+      <div hlmSidebarGroup>
+        <div hlmSidebarGroupLabel>Projects</div>
+        <div hlmSidebarGroupContent>
+          <ul hlmSidebarMenu>
+            @for (project of _projects; track project) {
+              <li hlmSidebarMenuItem>
+                <a hlmSidebarMenuButton [href]="project.url">
+                  <ng-icon hlm [name]="project.icon" />
+                  <span>{{ project.name }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </hlm-sidebar>
+  <ng-content />
+</div>

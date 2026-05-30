@@ -1,0 +1,508 @@
+<!-- central-layout.component.html -->
+<div
+  class="relative flex min-h-screen flex-col overflow-hidden bg-white text-slate-800 transition-colors duration-300 dark:bg-[#020617] dark:text-slate-100"
+>
+  <!-- BACKGROUND EFFECTS -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div
+      class="absolute left-[-10%] top-[-10%] h-125 w-125 rounded-full bg-emerald-500/10 blur-3xl"
+    ></div>
+
+    <div
+      class="absolute bottom-[-20%] right-[-10%] h-125 w-125 rounded-full bg-cyan-500/10 blur-3xl"
+    ></div>
+
+    <div
+      class="absolute left-1/2 top-1/2 h-100 w-100 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-500/5 blur-3xl"
+    ></div>
+  </div>
+
+  <!-- HEADER -->
+  <header
+    class="sticky top-0 z-50 transition-all duration-300"
+    [class.bg-white/70]="isScrolled"
+    [class.backdrop-blur-2xl]="isScrolled"
+    [class.shadow-sm]="isScrolled"
+    [class.border-b]="isScrolled"
+    [class.border-white/10]="isScrolled"
+    [class.dark:bg-slate-950/70]="isScrolled"
+    [class.dark:border-slate-800/80]="isScrolled"
+    [class.py-0]="isScrolled"
+    [class.py-2]="!isScrolled"
+  >
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between">
+        <!-- LOGO -->
+        <a routerLink="/" class="group flex items-center gap-3">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-linear-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30 transition-transform duration-300 group-hover:scale-110"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+
+          <div>
+            <h1
+              class="bg-linear-to-r from-emerald-500 to-teal-500 bg-clip-text text-2xl font-black tracking-tight text-transparent"
+            >
+              Yetufy
+            </h1>
+
+            <p class="-mt-1 text-xs text-slate-500 dark:text-slate-400">Marketplace Platform</p>
+          </div>
+        </a>
+
+        <!-- DESKTOP NAV -->
+        <nav class="hidden items-center gap-1 lg:flex">
+          @for (item of navItems; track item.label) {
+            @if (item.dropdown) {
+              <div class="group py-4">
+                <button
+                  class="flex items-center gap-1 rounded-2xl px-4 py-2 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                >
+                  {{ item.label }}
+                  <svg
+                    class="h-4 w-4 transition-transform duration-200 group-hover:rotate-180"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+
+                <!-- IMMERSIVE SCREEN-WIDE MEGA MENU -->
+                <div
+                  class="invisible fixed inset-x-0 top-20 z-50 w-screen opacity-0 transition-all duration-500 ease-in-out group-hover:visible group-hover:opacity-100"
+                >
+                  <!-- Backdrop Blur Voile -->
+                  <div class="absolute inset-0 h-screen bg-slate-900/20 backdrop-blur-sm dark:bg-black/60"></div>
+
+                  <!-- Menu Container with Full Width Background -->
+                  <div
+                    class="relative w-full translate-y-4 border-b border-white/10 bg-white/95 shadow-2xl backdrop-blur-3xl transition-transform duration-500 group-hover:translate-y-0 dark:border-slate-800/50 dark:bg-slate-950/95"
+                  >
+                    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                      <div class="grid grid-cols-12">
+                        <!-- Main Content -->
+                        <div class="col-span-9 p-10">
+                          <div class="grid grid-cols-3 gap-12">
+                            @for (cat of item.dropdown; track cat.category) {
+                              <div>
+                                <h4 class="mb-6 text-xs font-black uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
+                                  {{ cat.category }}
+                                </h4>
+                                <div class="space-y-6">
+                                  @for (subItem of cat.items; track subItem.label) {
+                                    <a
+                                      [routerLink]="subItem.link"
+                                      class="group/item flex items-start gap-4 transition-all"
+                                    >
+                                      <div
+                                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-slate-400 shadow-sm border border-slate-100 transition-all group-hover/item:scale-110 group-hover/item:bg-emerald-500 group-hover/item:text-white dark:bg-slate-900 dark:border-slate-800 dark:text-slate-500"
+                                      >
+                                        <svg
+                                          class="h-5 w-5"
+                                          fill="none"
+                                          viewBox="0 0 24 24"
+                                          stroke="currentColor"
+                                        >
+                                          <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            [attr.d]="subItem.icon"
+                                          />
+                                        </svg>
+                                      </div>
+                                      <div>
+                                        <p class="text-[15px] font-bold text-slate-900 transition-colors group-hover/item:text-emerald-600 dark:text-white dark:group-hover/item:text-emerald-400">
+                                          {{ subItem.label }}
+                                        </p>
+                                        <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                                          {{ subItem.description }}
+                                        </p>
+                                      </div>
+                                    </a>
+                                  }
+                                </div>
+                              </div>
+                            }
+                          </div>
+                        </div>
+
+                        <!-- Featured Side Panel -->
+                        <div class="col-span-3 border-l border-slate-100 bg-slate-50/50 p-10 dark:border-slate-800/50 dark:bg-slate-900/30">
+                          <div class="relative h-full overflow-hidden rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl">
+                            <!-- Gradient Decoration -->
+                            <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-emerald-500/20 blur-3xl"></div>
+                            
+                            <div class="relative z-10 flex h-full flex-col">
+                              <span class="inline-flex w-fit rounded-full bg-emerald-500/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400 border border-emerald-500/20 mb-4">
+                                Nouveau
+                              </span>
+                              <h3 class="text-xl font-black leading-tight">L'Intelligence Artificielle au service de votre boutique.</h3>
+                              <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+                                Optimisez vos ventes grâce à nos nouveaux agents IA personnalisés.
+                              </p>
+                              
+                              <div class="mt-auto">
+                                <button
+                                  (click)="handleStartFree()"
+                                  class="group/btn flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3.5 text-sm font-black text-slate-950 transition-all hover:bg-emerald-500 hover:text-white"
+                                >
+                                  Essayer Yetufy IA
+                                  <svg class="h-4 w-4 transition-transform group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                  </svg>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            } @else {
+              <a
+                [routerLink]="item.link"
+                routerLinkActive="bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"
+                class="rounded-2xl px-5 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+              >
+                {{ item.label }}
+              </a>
+            }
+          }
+        </nav>
+
+        <!-- ACTIONS -->
+        <div class="hidden items-center gap-3 lg:flex">
+          <!-- THEME TOGGLE -->
+          <button
+            (click)="toggleDarkMode()"
+            class="group flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition-all duration-300 hover:scale-105 hover:border-emerald-200 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-emerald-500/30 dark:hover:text-emerald-400"
+          >
+            @if (!isDark) {
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                />
+              </svg>
+            } @else {
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+            }
+          </button>
+
+          <!-- LOGIN -->
+          <a
+            routerLink="/auth/login"
+            class="rounded-2xl px-5 py-2.5 text-sm font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            Se connecter
+          </a>
+
+          <!-- CTA -->
+          <button
+            (click)="handleStartFree()"
+            class="group inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-emerald-500 to-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-emerald-500/50 cursor-pointer"
+          >
+            Démarrer gratuitement
+
+            <svg
+              class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- MOBILE BUTTON -->
+        <button
+          (click)="isMenuOpen = !isMenuOpen"
+          class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 lg:hidden"
+        >
+          @if (!isMenuOpen) {
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          } @else {
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          }
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    @if (isMenuOpen) {
+      <div
+        class="border-t border-slate-200 bg-white/90 px-4 py-5 backdrop-blur-2xl dark:border-slate-800 dark:bg-slate-950/90 lg:hidden max-h-[80vh] overflow-y-auto"
+      >
+        <div class="space-y-4">
+          @for (item of navItems; track item.label) {
+            <div class="space-y-2">
+              <a
+                [routerLink]="item.dropdown ? null : item.link"
+                (click)="!item.dropdown ? (isMenuOpen = false) : null"
+                class="block rounded-2xl px-4 py-3 font-bold text-slate-900 transition-all duration-200 dark:text-white"
+              >
+                {{ item.label }}
+              </a>
+
+              @if (item.dropdown) {
+                <div class="ml-4 space-y-4 border-l-2 border-slate-100 dark:border-slate-800">
+                  @for (cat of item.dropdown; track cat.category) {
+                    <div class="pl-4">
+                      <p class="mb-2 text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                        {{ cat.category }}
+                      </p>
+                      <div class="space-y-1">
+                        @for (subItem of cat.items; track subItem.label) {
+                          <a
+                            [routerLink]="subItem.link"
+                            (click)="isMenuOpen = false"
+                            class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-emerald-50 hover:text-emerald-600 dark:text-slate-400 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-400"
+                          >
+                            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="subItem.icon" />
+                            </svg>
+                            {{ subItem.label }}
+                          </a>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mt-5 grid gap-3">
+          <a
+            routerLink="/auth/login"
+            (click)="isMenuOpen = false"
+            class="rounded-2xl border border-slate-200 px-4 py-3 text-center font-semibold dark:border-slate-700 dark:text-white"
+          >
+            Se connecter
+          </a>
+
+          <button
+            (click)="handleStartFree(); isMenuOpen = false"
+            class="rounded-2xl bg-linear-to-r from-emerald-500 to-teal-600 px-4 py-3 text-center font-semibold text-white"
+          >
+            Démarrer gratuitement
+          </button>
+        </div>
+      </div>
+    }
+  </header>
+
+  <!-- MAIN -->
+  <main class="relative z-10 grow">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative overflow-hidden border-t border-white/10 bg-slate-950 text-slate-300">
+    <!-- Glow -->
+    <div
+      class="absolute left-1/2 top-0 h-100 w-100 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-5">
+        <!-- BRAND -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/20"
+            >
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+
+            <div>
+              <h2 class="text-2xl font-black text-white">Yetufy</h2>
+              <p class="text-sm text-slate-500">Next-gen marketplace platform</p>
+            </div>
+          </div>
+
+          <p class="mt-6 max-w-md leading-relaxed text-slate-400">
+            Launch scalable multi-vendor marketplaces with beautiful storefronts, powerful analytics
+            and enterprise-grade infrastructure.
+          </p>
+
+          <!-- NEWSLETTER -->
+          <div class="mt-8">
+            <div class="flex overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                class="w-full bg-transparent px-5 py-4 text-sm text-white outline-none placeholder:text-slate-500"
+              />
+
+              <button
+                class="bg-linear-to-r from-emerald-500 to-teal-600 px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LINKS -->
+        <div>
+          <h3 class="mb-5 text-sm font-bold uppercase tracking-wider text-white">Product</h3>
+
+          <ul class="space-y-3">
+            @for (item of footerProduct; track item.label) {
+              <li>
+                <a
+                  [href]="item.link"
+                  class="text-sm text-slate-400 transition-colors hover:text-white"
+                >
+                  {{ item.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mb-5 text-sm font-bold uppercase tracking-wider text-white">Company</h3>
+
+          <ul class="space-y-3">
+            @for (item of footerCompany; track item.label) {
+              <li>
+                <a
+                  [href]="item.link"
+                  class="text-sm text-slate-400 transition-colors hover:text-white"
+                >
+                  {{ item.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mb-5 text-sm font-bold uppercase tracking-wider text-white">Resources</h3>
+
+          <ul class="space-y-3">
+            @for (item of footerResources; track item.label) {
+              <li>
+                <a
+                  [href]="item.link"
+                  class="text-sm text-slate-400 transition-colors hover:text-white"
+                >
+                  {{ item.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- BOTTOM -->
+      <div
+        class="mt-16 flex flex-col items-center justify-between gap-6 border-t border-slate-800 pt-8 sm:flex-row"
+      >
+        <p class="text-sm text-slate-500">© 2026 Yetufy. All rights reserved.</p>
+
+        <!-- SOCIALS -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3">
+            <!-- Twitter -->
+            <a
+              href="#"
+              class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-400"
+              aria-label="Twitter"
+            >
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M22.46 6c-.85.38-1.78.64-2.76.76a4.92 4.92 0 0 0 2.14-2.73 9.8 9.8 0 0 1-3.15 1.2 4.9 4.9 0 0 0-8.33 4.47A13.9 13.9 0 0 1 1.64 4.16a4.88 4.88 0 0 0 1.52 6.54A4.86 4.86 0 0 1 .9 10v.06a4.89 4.89 0 0 0 3.92 4.8 4.93 4.93 0 0 1-2.2.08 4.9 4.9 0 0 0 4.57 3.4A9.84 9.84 0 0 1 0 21.54a13.88 13.88 0 0 0 7.55 2.21c9.06 0 14-7.5 14-14v-.64A10.02 10.02 0 0 0 24 4.56a9.8 9.8 0 0 1-2.54.7z"
+                />
+              </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a
+              href="#"
+              class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-400"
+              aria-label="GitHub"
+            >
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8a9.56 9.56 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.33 4.68-4.56 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2z"
+                />
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="#"
+              class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-400"
+              aria-label="LinkedIn"
+            >
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.33V9h3.41v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.07 20.45H3.6V9h3.47v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

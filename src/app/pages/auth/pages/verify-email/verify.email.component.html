@@ -1,0 +1,15 @@
+<div class="space-y-8 text-center animate-fade-in-up">
+  <h1 class="text-2xl font-semibold text-slate-900 dark:text-white">Vérifier l'email</h1>
+  <p class="text-sm text-slate-600 dark:text-slate-400">
+    Un lien de vérification a été envoyé à votre adresse email.
+  </p>
+  <form (ngSubmit)="resend()" class="space-y-6">
+    <button
+      type="submit"
+      class="group relative h-12 w-full overflow-hidden rounded-2xl bg-linear-to-r from-emerald-600 to-emerald-700 text-white font-semibold shadow-lg hover:scale-[1.01]"
+    >
+      Renvoyer l'email de vérification
+    </button>
+  </form>
+  <a routerLink="/logout" class="text-sm text-emerald-600 underline">Se déconnecter</a>
+</div>

@@ -1,0 +1,177 @@
+<div class="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+  <!-- Barre de navigation simple (placeholder) -->
+  <nav
+    class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 sticky top-0 z-50"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <h1 class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">🌿 MonBlog</h1>
+
+        <!-- Toggle Dark/Light -->
+        <button
+          (click)="toggleTheme()"
+          class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+          aria-label="Changer le thème"
+        >
+          <!-- Icône soleil (light) -->
+          <svg
+            *ngIf="isDark"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-yellow-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71-.71M21 12h-1M4 12H3m16.95 7.05l-.71-.71M4.05 4.05l-.71.71M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+          <!-- Icône lune (dark) -->
+          <svg
+            *ngIf="!isDark"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-slate-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M20.354 15.354A9 9 0 1112 3v0a9 9 0 008.354 12.354z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section
+    class="relative overflow-hidden bg-linear-to-br from-emerald-50 to-teal-50 dark:from-slate-800 dark:to-slate-900 py-20 lg:py-32"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2
+        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight"
+      >
+        Le
+        <span
+          class="text-transparent bg-clip-text bg-linear-to-r from-emerald-500 to-teal-600 dark:from-emerald-400 dark:to-teal-400"
+          >blog</span
+        >
+        qui inspire
+      </h2>
+      <p class="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-slate-600 dark:text-slate-300">
+        Des articles de fond sur le développement web, l’architecture logicielle et les technologies
+        modernes.
+      </p>
+      <div class="mt-10">
+        <a
+          href="#"
+          class="inline-block bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all"
+        >
+          Explorer les articles
+        </a>
+      </div>
+    </div>
+    <!-- Forme décorative -->
+    <div class="absolute -bottom-10 left-0 right-0 text-slate-50 dark:text-slate-900">
+      <svg viewBox="0 0 1440 120" fill="currentColor">
+        <path
+          d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"
+        ></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Grille d'articles -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex items-center justify-between mb-10">
+      <h3 class="text-3xl font-bold text-slate-800 dark:text-slate-100">Derniers articles</h3>
+      <span
+        class="text-sm text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 cursor-pointer"
+        >Voir tout →</span
+      >
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      @for (post of posts; track post.id) {
+        <article
+          class="group bg-white dark:bg-slate-800 rounded-2xl shadow-md hover:shadow-xl dark:shadow-slate-700/30 transition-all duration-300 overflow-hidden border border-slate-100 dark:border-slate-700"
+        >
+          <div class="relative overflow-hidden">
+            <img
+              [src]="post.image"
+              [alt]="post.title"
+              class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <span
+              class="absolute top-3 left-3 bg-emerald-500 text-white text-xs font-semibold px-2 py-1 rounded-full"
+              >{{ post.category }}</span
+            >
+          </div>
+          <div class="p-5">
+            <div class="flex items-center text-xs text-slate-500 dark:text-slate-400 mb-2">
+              <span>{{ post.date }}</span>
+              <span class="mx-2">·</span>
+              <span>{{ post.author }}</span>
+            </div>
+            <h4
+              class="text-lg font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2"
+            >
+              {{ post.title }}
+            </h4>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+              {{ post.excerpt }}
+            </p>
+            <div class="mt-4 flex items-center">
+              <span
+                class="text-emerald-600 dark:text-emerald-400 font-medium text-sm group-hover:underline cursor-pointer"
+                >Lire l'article →</span
+              >
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Pagination placeholder -->
+    <div class="mt-12 flex justify-center">
+      <nav class="flex space-x-2">
+        <button
+          class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        >
+          ← Précédent
+        </button>
+        <button class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-medium shadow">1</button>
+        <button
+          class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        >
+          2
+        </button>
+        <button
+          class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        >
+          3
+        </button>
+        <button
+          class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        >
+          Suivant →
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Footer simple -->
+  <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+      © 2025 MonBlog. Propulsé par Angular & Tailwind CSS 4.
+    </div>
+  </footer>
+</div>
